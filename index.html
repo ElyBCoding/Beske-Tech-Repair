@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Beske Tech Repair</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="stylesheet.css">
+  <link rel="icon" type="image/png" href="Resources/favicon.png">
+</head>
+<body>
+  <img src="Resources/cursor128.png" id="cursor" alt="Cursor">
+  <script>
+    const cursor = document.getElementById('cursor');
+    let currentRotation = 0;
+    let targetRotation = 0;
+    let isAnimating = false;
+
+    // Detects touch-based mobile/tablet devices
+    const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
+
+    // Desktop: Moves cursor with mouse
+    document.addEventListener('mousemove', (e) => {
+      if (isTouchDevice) return;
+      cursor.style.opacity = '1';
+      cursor.style.left = `${e.clientX}px`;
+      cursor.style.top = `${e.clientY}px`;
+    });
+
+    // Desktop: Hides cursor when mouse leaves window
+    document.addEventListener('mouseleave', () => {
+      cursor.style.opacity = '0';
+    });
+
+    // Mobile: Moves cursor to tap location and reveals it
+    document.addEventListener('touchstart', (e) => {
+      const touch = e.touches[0];
+      cursor.style.left = `${touch.clientX}px`;
+      cursor.style.top = `${touch.clientY}px`;
+      cursor.style.opacity = '1';
+    }, { passive: true });
+
+    function animateSpin() {
+      const remaining = targetRotation - currentRotation;
+
+      if (remaining > 0.5) {
+        const desiredSpeed = remaining * 0.08;
+        const step = Math.min(30, Math.max(2, desiredSpeed));
+      
+        currentRotation += Math.min(step, remaining);
+        cursor.style.transform = `rotate(${currentRotation}deg)`;
+        requestAnimationFrame(animateSpin);
+      } else {
+        currentRotation = targetRotation;
+        cursor.style.transform = `rotate(${currentRotation}deg)`;
+        isAnimating = false;
+
+      // Mobile: Fades the cursor out once the final queued spin finishes
+      if (isTouchDevice) {
+        cursor.style.opacity = '0';
+      }
+    }
+    }
+
+    document.addEventListener('mousedown', () => {
+      targetRotation += 360;
+
+      if (!isAnimating) {
+        isAnimating = true;
+        requestAnimationFrame(animateSpin);
+      }
+    });
+  </script>
+  <header class="logo-header">
+    <img src="Resources/beske-tech-repair-logo.png" alt="Beske Tech Repair Logo" class="logo">
+  </header>
+  <div class="what-broke">
+    <h1>"WHAT BROKE?"</h1>
+    <div class="what-broke-options">
+        <h2>Computer?</h2>
+        <h2>Cell Phone?</h2>
+        <h2>Office Equipment?</h2>
+        <h2>Something Else?</h2>
+    </div>
+  </div>
+  <div id="divider1"></div>
+  <div class="need-repairs">
+    <h1>NEED REPAIRS? GIVE US A CALL!</h1>
+    <h2>Offering quick affordable repairs to the greater Raleigh area.</h2>
+  </div>
+  <div id="divider2"></div>
+  <div class="cost">
+    <h1>"WHAT'S IT GONNA COST?"</h1>
+    <h2>On-site fee $150 includes diagnosis and 1 hour of labor</h2>
+    <h2>$50 per additional hour of labor</h2>
+  </div>
+  <div id="divider3"></div>
+  <div class="contact">
+    <h1>CONTACT US</h1>
+    <h2>Phone: (507)469-5945</h2>
+    <h2>Email: ely.beske@beske-tech-repair.com</h2>
+  </div>
+</body>
+</html>
