@@ -1,19 +1,26 @@
-html, body, * {
-    cursor: none !important;
+/* Hide the custom cursor element completely on touchscreens (phones/tablets) */
+#cursor {
+  display: none;
 }
 
-#cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 128px;           /* Change to 128px if you want its full original size */
-  height: auto;
-  pointer-events: none;  /* Lets clicks pass right through the image */
-  z-index: 99999;        /* Keeps it above your header, h2s, and white div */
-  opacity: 0;            /* Hidden until the mouse moves */
-  /* Smoothly glides to whatever total angle JavaScript sets */
-  transition: opacity 0.15s ease;
-  
+/* Enable custom cursor ONLY on devices with a real mouse/trackpad */
+@media (pointer: fine) and (hover: hover) {
+  html, body, * {
+    cursor: none !important;
+  }
+
+  #cursor {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 128px;
+    height: auto;
+    pointer-events: none;
+    z-index: 99999;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
 }
 
 @keyframes cursorSpin {
